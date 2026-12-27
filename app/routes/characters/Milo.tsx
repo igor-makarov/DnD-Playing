@@ -60,6 +60,7 @@ export async function loader() {
     identifyRef: renderHTML(getSpell("Identify")),
     absorbElementsRef: renderHTML(getSpell("Absorb Elements", "XGE")),
     catapultRef: renderHTML(getSpell("Catapult", "XGE")),
+    greaseRef: renderHTML(getSpell("Grease")),
     heroismRef: renderHTML(getSpell("Heroism")),
     shieldRef: renderHTML(getSpell("Shield")),
     thievesToolsRef: renderHTML(getItem("Thieves' Tools")),
@@ -96,6 +97,7 @@ interface LoaderData {
   identifyRef: ReferenceRendered;
   absorbElementsRef: ReferenceRendered;
   catapultRef: ReferenceRendered;
+  greaseRef: ReferenceRendered;
   heroismRef: ReferenceRendered;
   shieldRef: ReferenceRendered;
   thievesToolsRef: ReferenceRendered;
@@ -132,6 +134,7 @@ export default function MiloPage() {
     identifyRef,
     absorbElementsRef,
     catapultRef,
+    greaseRef,
     heroismRef,
     shieldRef,
     thievesToolsRef,
@@ -300,6 +303,12 @@ export default function MiloPage() {
               </tr>
               <tr>
                 <td>
+                  <InfoTooltip reference={greaseRef}>Grease</InfoTooltip>
+                </td>
+                <td className="modifier">DEX save or Prone</td>
+              </tr>
+              <tr>
+                <td>
                   <InfoTooltip reference={heroismRef}>Heroism</InfoTooltip>
                 </td>
                 <td className="modifier"></td>
@@ -315,10 +324,6 @@ export default function MiloPage() {
                   <InfoTooltip reference={shieldRef}>Shield</InfoTooltip>
                 </td>
                 <td className="modifier">+5 AC</td>
-              </tr>
-              <tr>
-                <td>Fifth Artificer spell</td>
-                <td className="modifier">Pending selection</td>
               </tr>
             </tbody>
           </table>
@@ -388,7 +393,7 @@ export default function MiloPage() {
                 <td>
                   [Artificer 1] <InfoTooltip reference={spellcastingRef}>Spellcasting</InfoTooltip>
                 </td>
-                <td className="modifier">Up to {character.getPreparedSpellsCount()} spells prepared</td>
+                <td className="modifier">{character.getPreparedSpellsCount()} spells prepared</td>
               </tr>
               <tr>
                 <td>
