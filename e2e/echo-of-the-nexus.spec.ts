@@ -7,11 +7,13 @@ for (const character of ["Bender", "Meg", "Milo"]) {
 
     const row = page.locator(".features").getByRole("row").filter({ hasText: "[DM] Echo of the Nexus" });
     await expect(row).toHaveCount(1);
-    await expect(row.getByRole("link", { name: "1d4", exact: true })).toBeVisible();
+    await expect(row.getByRole("link", { name: "1d4", exact: true })).toHaveCount(0);
+    await expect(row.locator("td.modifier")).not.toContainText("1d4");
     await row.getByRole("button", { name: "Echo of the Nexus", exact: true }).click();
     const dialog = page.locator("dialog.info-tooltip-dialog[open]");
     await expect(dialog).toContainText("Passive – Magical Sensitivity");
     await expect(dialog).toContainText("Active – Ancient Resonance");
+    await expect(dialog).toContainText("add 1d4");
     await expect(dialog).toContainText("Arcana, Nature, or Religion");
     await expect(dialog).toContainText("after the roll but before the outcome is determined");
     await expect(dialog).toContainText("does not require Attunement");
