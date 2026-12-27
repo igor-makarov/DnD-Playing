@@ -74,8 +74,12 @@ a:visited {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.four-across table {
-  height: 100%;
+.four-across > .column {
+  display: contents;
+}
+
+.four-across > .column > table {
+  align-self: stretch;
 }
 
 .row.six-across {
