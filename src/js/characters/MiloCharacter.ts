@@ -15,13 +15,13 @@ export default class MiloCharacter extends Character {
       name: "Milo Korr",
       abilityScores: {
         Str: 8,
-        Dex: 14 + 1 /* DM bonus +1 */,
+        Dex: 14 + 1 + 1 /* DM bonus +1, Level 4 ASI +1 */,
         Con: 13 + 1 /* Tinker background +1 */,
-        Int: 15 + 2 /* Tinker background +2 */,
+        Int: 15 + 2 + 1 /* Tinker background +2, Level 4 ASI +1 */,
         Wis: 12,
         Cha: 10,
       },
-      classLevels: [{ className: "Artificer", level: 3 }],
+      classLevels: [{ className: "Artificer", level: 4 }],
       skillProficiencies: [
         { skill: "Arcana" }, // Artificer
         { skill: "Investigation" }, // Artificer
@@ -37,6 +37,7 @@ export default class MiloCharacter extends Character {
         { level: 1, die: new DiceString("d8"), roll: 8 },
         { level: 2, die: new DiceString("d8"), roll: 5 },
         { level: 3, die: new DiceString("d8"), roll: 5 },
+        { level: 4, die: new DiceString("d8"), roll: 5 },
       ],
     });
   }

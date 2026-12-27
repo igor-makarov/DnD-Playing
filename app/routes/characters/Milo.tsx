@@ -316,6 +316,10 @@ export default function MiloPage() {
                 </td>
                 <td className="modifier">+5 AC</td>
               </tr>
+              <tr>
+                <td>Fifth Artificer spell</td>
+                <td className="modifier">Pending selection</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -384,7 +388,7 @@ export default function MiloPage() {
                 <td>
                   [Artificer 1] <InfoTooltip reference={spellcastingRef}>Spellcasting</InfoTooltip>
                 </td>
-                <td className="modifier">{character.getPreparedSpellsCount()} spells prepared</td>
+                <td className="modifier">Up to {character.getPreparedSpellsCount()} spells prepared</td>
               </tr>
               <tr>
                 <td>

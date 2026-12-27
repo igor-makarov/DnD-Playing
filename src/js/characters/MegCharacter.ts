@@ -31,7 +31,7 @@ export default class MegCharacter extends Character {
         { level: 1, die: new DiceString("d8"), roll: 8 },
         { level: 2, die: new DiceString("d8"), roll: 5 },
         { level: 3, die: new DiceString("d8"), roll: 5 },
-        { level: 4, die: new DiceString("d8"), roll: 5 }, // Fixed value pending the player's roll
+        { level: 4, die: new DiceString("d8"), roll: 8 },
       ],
     });
   }
