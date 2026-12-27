@@ -14,9 +14,9 @@ export default class BenderCharacter extends Character {
         Con: 13 + 1 /* Background +1 */,
         Int: 10,
         Wis: 8,
-        Cha: 15 + 1 + 2 /* DM Bonus +1, Background +2 */,
+        Cha: 15 + 1 + 2 + 2 /* DM Bonus +1, Background +2, Level 4 ASI +2 */,
       },
-      classLevels: [{ className: "Rogue", level: 3 }],
+      classLevels: [{ className: "Rogue", level: 4 }],
 
       skillProficiencies: [
         { skill: "Deception" }, // Rogue
@@ -35,6 +35,7 @@ export default class BenderCharacter extends Character {
         { level: 1, die: new DiceString("d8"), roll: 8 },
         { level: 2, die: new DiceString("d8"), roll: 5 },
         { level: 3, die: new DiceString("d8"), roll: 7 },
+        { level: 4, die: new DiceString("d8"), roll: 8 },
       ],
     });
   }
