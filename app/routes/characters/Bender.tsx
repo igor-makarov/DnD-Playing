@@ -318,7 +318,6 @@ export default function BenderPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
-              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">
@@ -397,6 +396,7 @@ export default function BenderPage() {
                 </td>
                 <td className="modifier">duel Sneak Attack</td>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>[Thieves&apos; Tools] Pick Lock (DC 15)</td>
                 <td className="checkCell">

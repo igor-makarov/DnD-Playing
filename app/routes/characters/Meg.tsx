@@ -451,7 +451,6 @@ export default function MegPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
-              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">
@@ -508,6 +507,7 @@ export default function MegPage() {
                 </td>
                 <td className="modifier">{character.getDarkOnesBlessingTempHP()} THP on kill (10 ft)</td>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>
                   [High Elf] <InfoTooltip reference={detectMagicRef}>Detect Magic</InfoTooltip>

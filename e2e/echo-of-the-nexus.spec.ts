@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-for (const character of ["Bender", "Meg", "Milo"]) {
+for (const [character, lastClassFeature] of Object.entries({ Bender: "Rakish Audacity", Meg: "Dark One's Blessing", Milo: "Steel Defender" })) {
   test(`${character} has Echo of the Nexus and its use resets only on a Long Rest`, async ({ page }) => {
     await page.goto(`/characters/${character}/`);
     await page.waitForLoadState("networkidle");
 
     const row = page.locator(".features").getByRole("row").filter({ hasText: "[DM] Echo of the Nexus" });
     await expect(row).toHaveCount(1);
+    await expect(row.locator("xpath=preceding-sibling::tr[1]")).toContainText(lastClassFeature);
     await expect(row.getByRole("link", { name: "1d4", exact: true })).toHaveCount(0);
     await expect(row.locator("td.modifier")).toHaveText("1d4 / long rest");
     await row.getByRole("button", { name: "Echo of the Nexus", exact: true }).click();

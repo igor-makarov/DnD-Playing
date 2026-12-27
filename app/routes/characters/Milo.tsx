@@ -346,7 +346,6 @@ export default function MiloPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
-              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">
@@ -429,6 +428,7 @@ export default function MiloPage() {
                   </Link>
                 </td>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
             </tbody>
           </table>
           <table>
