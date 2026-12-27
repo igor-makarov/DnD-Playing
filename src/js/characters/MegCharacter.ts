@@ -12,9 +12,9 @@ export default class MegCharacter extends Character {
         Con: 13 + 1 /* Wayfarer +1 */,
         Int: 12,
         Wis: 10,
-        Cha: 15 + 1 + 2 /* DM Bonus +1, Wayfarer +2 */,
+        Cha: 15 + 1 + 2 + 2 /* DM Bonus +1, Wayfarer +2, Level 4 ASI +2 */,
       },
-      classLevels: [{ className: "Warlock", level: 3 }],
+      classLevels: [{ className: "Warlock", level: 4 }],
 
       skillProficiencies: [
         { skill: "Intimidation" }, // Warlock
@@ -31,6 +31,7 @@ export default class MegCharacter extends Character {
         { level: 1, die: new DiceString("d8"), roll: 8 },
         { level: 2, die: new DiceString("d8"), roll: 5 },
         { level: 3, die: new DiceString("d8"), roll: 5 },
+        { level: 4, die: new DiceString("d8"), roll: 5 }, // Fixed value pending the player's roll
       ],
     });
   }

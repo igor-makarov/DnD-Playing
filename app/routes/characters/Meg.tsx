@@ -63,6 +63,7 @@ export async function loader() {
     fiendishVigorRef: renderHTML(getOptionalFeature("Fiendish Vigor")),
     eldritchBlastRef: renderHTML(getSpell("Eldritch Blast")),
     mindSliverRef: renderHTML(getSpell("Mind Sliver")),
+    chillTouchRef: renderHTML(getSpell("Chill Touch")),
     minorIllusionRef: renderHTML(getSpell("Minor Illusion")),
     spareTheDyingRef: renderHTML(getSpell("Spare the Dying")),
     sacredFlameRef: renderHTML(getSpell("Sacred Flame")),
@@ -72,6 +73,7 @@ export async function loader() {
     hellishRebukeRef: renderHTML(getSpell("Hellish Rebuke")),
     witchBoltRef: renderHTML(getSpell("Witch Bolt")),
     cloudOfDaggersRef: renderHTML(getSpell("Cloud of Daggers")),
+    mindSpikeRef: renderHTML(getSpell("Mind Spike")),
     burningHandsRef: renderHTML(getSpell("Burning Hands")),
     commandRef: renderHTML(getSpell("Command")),
     scorchingRayRef: renderHTML(getSpell("Scorching Ray")),
@@ -105,6 +107,7 @@ interface LoaderData {
   fiendishVigorRef: ReferenceRendered;
   eldritchBlastRef: ReferenceRendered;
   mindSliverRef: ReferenceRendered;
+  chillTouchRef: ReferenceRendered;
   minorIllusionRef: ReferenceRendered;
   spareTheDyingRef: ReferenceRendered;
   sacredFlameRef: ReferenceRendered;
@@ -114,6 +117,7 @@ interface LoaderData {
   hellishRebukeRef: ReferenceRendered;
   witchBoltRef: ReferenceRendered;
   cloudOfDaggersRef: ReferenceRendered;
+  mindSpikeRef: ReferenceRendered;
   burningHandsRef: ReferenceRendered;
   commandRef: ReferenceRendered;
   scorchingRayRef: ReferenceRendered;
@@ -147,6 +151,7 @@ export default function MegPage() {
     fiendishVigorRef,
     eldritchBlastRef,
     mindSliverRef,
+    chillTouchRef,
     minorIllusionRef,
     spareTheDyingRef,
     sacredFlameRef,
@@ -156,6 +161,7 @@ export default function MegPage() {
     hellishRebukeRef,
     witchBoltRef,
     cloudOfDaggersRef,
+    mindSpikeRef,
     burningHandsRef,
     commandRef,
     scorchingRayRef,
@@ -286,6 +292,14 @@ export default function MegPage() {
               </tr>
               <tr>
                 <td>
+                  <InfoTooltip reference={chillTouchRef}>Chill Touch</InfoTooltip>
+                </td>
+                <td className="checkCell mono">
+                  <AttackDamageCell dice={character.getCantripDamage(new DiceString("d10"), new DiceString("d10"))} />
+                </td>
+              </tr>
+              <tr>
+                <td>
                   <InfoTooltip reference={sacredFlameRef}>Sacred Flame</InfoTooltip>
                 </td>
                 <td className="checkCell mono">
@@ -349,6 +363,14 @@ export default function MegPage() {
                 </td>
                 <td className="checkCell mono">
                   <RollLink dice={new DiceString("4d4")} />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <InfoTooltip reference={mindSpikeRef}>Mind Spike</InfoTooltip>
+                </td>
+                <td className="checkCell mono">
+                  <RollLink dice={new DiceString("3d8")} />
                 </td>
               </tr>
               <tr>
