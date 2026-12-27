@@ -13,6 +13,7 @@ import D20TestCell from "@/components/common/D20TestCell";
 import InfoTooltip from "@/components/common/InfoTooltip";
 import RollLink from "@/components/common/RollLink";
 import TextBox from "@/components/common/TextBox";
+import EchoOfTheNexusRow from "@/components/dm/EchoOfTheNexusRow";
 import LuckPointsCheckboxes from "@/components/feats/LuckPointsCheckboxes";
 import HeroicInspirationCheckboxes from "@/components/species/human/HeroicInspirationCheckboxes";
 import SpellSlotsTable from "@/components/spells/SpellSlotsTable";
@@ -38,9 +39,11 @@ export async function loader() {
   const { getSpell } = await import("@/js/utils/render-5etools/getSpell");
   const { getSpecies } = await import("@/js/utils/render-5etools/getSpecies");
   const { getVariantRule } = await import("@/js/utils/render-5etools/getVariantRule");
+  const { echoOfTheNexusReference } = await import("@/js/character/dm/echoOfTheNexusReference");
   const { default: renderHTML } = await import("@/js/utils/render-5etools/renderHTML");
 
   return {
+    echoOfTheNexusRef: renderHTML(echoOfTheNexusReference),
     speciesRef: renderHTML(getSpecies("Human")),
     classRef: renderHTML(getClass("Artificer", "EFA")),
     battleSmithRef: renderHTML(getSubclass("Artificer", "Battle Smith", "EFA")),
@@ -78,6 +81,7 @@ export async function loader() {
 }
 
 interface LoaderData {
+  echoOfTheNexusRef: ReferenceRendered;
   speciesRef: ReferenceRendered;
   classRef: ReferenceRendered;
   battleSmithRef: ReferenceRendered;
@@ -115,6 +119,7 @@ interface LoaderData {
 
 export default function MiloPage() {
   const {
+    echoOfTheNexusRef,
     speciesRef,
     classRef,
     battleSmithRef,
@@ -341,6 +346,7 @@ export default function MiloPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">

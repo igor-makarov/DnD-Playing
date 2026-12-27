@@ -12,6 +12,7 @@ import HeroicInspirationCheckboxes from "@/components/common/HeroicInspirationCh
 import InfoTooltip from "@/components/common/InfoTooltip";
 import RollLink from "@/components/common/RollLink";
 import TextBox from "@/components/common/TextBox";
+import EchoOfTheNexusRow from "@/components/dm/EchoOfTheNexusRow";
 import WarlockSpellSlotsTable from "@/components/spells/WarlockSpellSlotsTable";
 import { $notes } from "@/js/character/dynamic-state/commonStores";
 import MegCharacter from "@/js/characters/MegCharacter";
@@ -39,9 +40,11 @@ export async function loader() {
   const { getVariantRule } = await import("@/js/utils/render-5etools/getVariantRule");
   const { getCharacterCreationOption, getCharacterCreationOptionFeature } = await import("@/js/utils/render-5etools/getCharacterCreationOption");
   const { getItem } = await import("@/js/utils/render-5etools/getItem");
+  const { echoOfTheNexusReference } = await import("@/js/character/dm/echoOfTheNexusReference");
   const { default: renderHTML } = await import("@/js/utils/render-5etools/renderHTML");
 
   return {
+    echoOfTheNexusRef: renderHTML(echoOfTheNexusReference),
     speciesRef: renderHTML(getSpecies("Elf")),
     darkvisionRef: renderHTML(getSpeciesFeature("Darkvision", "Elf")),
     feyAncestryRef: renderHTML(getSpeciesFeature("Fey Ancestry", "Elf")),
@@ -86,6 +89,7 @@ export async function loader() {
 }
 
 interface LoaderData {
+  echoOfTheNexusRef: ReferenceRendered;
   speciesRef: ReferenceRendered;
   darkvisionRef: ReferenceRendered;
   feyAncestryRef: ReferenceRendered;
@@ -130,6 +134,7 @@ interface LoaderData {
 
 export default function MegPage() {
   const {
+    echoOfTheNexusRef,
     speciesRef,
     darkvisionRef,
     feyAncestryRef,
@@ -446,6 +451,7 @@ export default function MegPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">

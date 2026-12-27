@@ -11,6 +11,7 @@ import D20TestCell from "@/components/common/D20TestCell";
 import InfoTooltip from "@/components/common/InfoTooltip";
 import RollLink from "@/components/common/RollLink";
 import TextBox from "@/components/common/TextBox";
+import EchoOfTheNexusRow from "@/components/dm/EchoOfTheNexusRow";
 import LuckPointsCheckboxes from "@/components/feats/LuckPointsCheckboxes";
 import HeroicInspirationCheckboxes from "@/components/species/human/HeroicInspirationCheckboxes";
 import { $notes } from "@/js/character/dynamic-state/commonStores";
@@ -38,9 +39,11 @@ export async function loader() {
   const { getVariantRule } = await import("@/js/utils/render-5etools/getVariantRule");
   const { getCondition } = await import("@/js/utils/render-5etools/getCondition");
   const { getItem } = await import("@/js/utils/render-5etools/getItem");
+  const { echoOfTheNexusReference } = await import("@/js/character/dm/echoOfTheNexusReference");
   const { default: renderHTML } = await import("@/js/utils/render-5etools/renderHTML");
 
   return {
+    echoOfTheNexusRef: renderHTML(echoOfTheNexusReference),
     speciesRef: renderHTML(getSpecies("Human")),
     classRef: renderHTML(getClass("Rogue")),
     swashbucklerRef: renderHTML(getSubclass("Rogue", "Swashbuckler", "PHB")),
@@ -67,6 +70,7 @@ export async function loader() {
 }
 
 interface LoaderData {
+  echoOfTheNexusRef: ReferenceRendered;
   speciesRef: ReferenceRendered;
   classRef: ReferenceRendered;
   swashbucklerRef: ReferenceRendered;
@@ -93,6 +97,7 @@ interface LoaderData {
 
 export default function BenderPage() {
   const {
+    echoOfTheNexusRef,
     speciesRef,
     classRef,
     swashbucklerRef,
@@ -313,6 +318,7 @@ export default function BenderPage() {
                 <th>Feature</th>
                 <th className="modifier">Effect</th>
               </tr>
+              <EchoOfTheNexusRow reference={echoOfTheNexusRef} />
               <tr>
                 <td>Species</td>
                 <td className="modifier">
