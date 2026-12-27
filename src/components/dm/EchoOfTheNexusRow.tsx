@@ -17,6 +17,7 @@ export default function EchoOfTheNexusRow({ reference }: Props) {
         [DM] <InfoTooltip reference={reference}>Echo of the Nexus</InfoTooltip>
       </td>
       <td className="modifier">
+        1d4 /{" "}
         <CheckboxUsesRow maxUses={1} currentUsed={used ?? 0} onChange={(newCount) => $echoOfTheNexusUsed.set(newCount > 0 ? newCount : undefined)} />{" "}
         long rest
       </td>

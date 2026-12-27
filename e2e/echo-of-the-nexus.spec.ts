@@ -8,7 +8,7 @@ for (const character of ["Bender", "Meg", "Milo"]) {
     const row = page.locator(".features").getByRole("row").filter({ hasText: "[DM] Echo of the Nexus" });
     await expect(row).toHaveCount(1);
     await expect(row.getByRole("link", { name: "1d4", exact: true })).toHaveCount(0);
-    await expect(row.locator("td.modifier")).not.toContainText("1d4");
+    await expect(row.locator("td.modifier")).toHaveText("1d4 / long rest");
     await row.getByRole("button", { name: "Echo of the Nexus", exact: true }).click();
     const dialog = page.locator("dialog.info-tooltip-dialog[open]");
     await expect(dialog).toContainText("Passive – Magical Sensitivity");
